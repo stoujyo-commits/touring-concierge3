@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>TOURING CONCIERGE | ツーリングコンシェルジュ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+:root{--bg:#070b18;--panel:#10182b;--cyan:#35f3ff;--pink:#ff3cac;--lime:#c6ff4d;--muted:#8fa5c7;--line:#263b5d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172c4b 0,transparent 42%),radial-gradient(ellipse at 95% 35%,#35153d 0,transparent 34%),var(--bg);color:#eef7ff;font-family:'Noto Sans JP',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#35f3ff22 1px,transparent 1px),linear-gradient(90deg,#35f3ff22 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(960px,100%);margin:auto;padding:26px 18px 52px;position:relative}
+header{text-align:center;padding:16px 0 24px}.eyebrow{font:600 11px Orbitron;color:var(--pink);letter-spacing:4px;text-shadow:0 0 12px #ff3cac88}
+h1{font:800 clamp(27px,6vw,48px) Orbitron,sans-serif;letter-spacing:1px;margin:10px 0 3px;text-shadow:0 0 18px #35f3ff66}
+h1 span{color:var(--cyan)}.subtitle{color:var(--muted);font-size:12px;letter-spacing:2px}
+.panel{background:linear-gradient(145deg,#121e34ee,#0b1222ee);border:1px solid #35f3ff55;border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 0 26px #00d9ff0d,inset 0 0 25px #35f3ff08;position:relative}
+.panel:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--cyan),var(--pink));box-shadow:0 0 10px var(--cyan)}
+.section-title{font:600 12px Orbitron;color:var(--cyan);letter-spacing:2px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;color:#a9bdd9;font-size:12px;margin-bottom:8px}
+input,select{width:100%;border:1px solid #385477;background:#080f1e;color:white;border-radius:9px;padding:13px;font:500 15px 'Noto Sans JP';outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #35f3ff22}
+.unit{display:flex;gap:8px}.unit input{flex:1;min-width:0}.unit select{width:115px}
+.mode{display:flex;gap:10px}.mode label{flex:1;display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:9px;color:#dceaff;font-size:13px;cursor:pointer}.mode input{width:auto;accent-color:var(--cyan)}
+.hint{color:#7890b2;font-size:11px;line-height:1.7;margin:9px 0 0}
+.start{width:100%;margin-top:20px;border:1px solid var(--cyan);border-radius:10px;padding:17px;background:linear-gradient(100deg,#0c6574,#35134d);color:white;font:700 17px Orbitron,'Noto Sans JP';letter-spacing:3px;cursor:pointer;box-shadow:0 0 20px #35f3ff33;transition:.2s}
+.start:hover{filter:brightness(1.25);transform:translateY(-1px)}.start:disabled{opacity:.5;cursor:wait}
+.status{display:none;margin-top:14px;padding:12px;border:1px solid #385477;border-radius:8px;color:var(--cyan);font-size:12px;line-height:1.7}
+.result{display:none}.result h2{font-size:23px;margin:0 0 5px}.tag{display:inline-block;color:var(--lime);border:1px solid #c6ff4d66;border-radius:30px;padding:4px 9px;font-size:11px;margin:8px 5px 10px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.metric{background:#080f1e;border:1px solid #263b5d;border-radius:9px;padding:12px;text-align:center}.metric b{display:block;font:600 19px Orbitron;color:var(--cyan)}.metric small{font-size:10px;color:var(--muted)}
+.weather{padding:13px;border-radius:9px;background:#091a28;border:1px solid #246078;font-size:13px;line-height:1.8}
+.actions{display:flex;gap:10px;margin-top:15px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:13px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+.map{background:var(--cyan);color:#06121d}.again{background:transparent;border:1px solid var(--pink);color:#ff9bd5}
+.note{font-size:11px;color:#8195b3;line-height:1.8;margin-top:15px}
+footer{text-align:center;color:#526783;font:10px Orbitron;letter-spacing:2px;margin-top:28px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:18px}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">RIDE THE UNKNOWN // AI ROUTE SYSTEM</div>
+ <h1>TOURING <span>CONCIERGE</span></h1>
+ <div class="subtitle">ツーリングコンシェルジュ — 気分と天候で行き先を選ぶ</div>
+</header>
+
+<section class="panel">
+ <h3 class="section-title">01 / RIDE CONDITIONS</h3>
+ <div class="grid">
+  <div class="field"><label for="origin">出発地（起動時に現在地を取得）</label><input id="origin" value="" placeholder="現在地を取得しています…" autocomplete="street-address"><p class="hint" id="locationHint">ブラウザの位置情報利用を許可してください。取得後も出発地は手入力で変更できます。</p></div>
+  <div class="field"><label>走行条件（どちらか一方）</label>
+   <div class="unit"><input id="amount" type="number" min="10" max="1000" value="200"><select id="unit"><option value="km">走行距離 km</option><option value="hour">走行時間 時間</option></select></div>
+  </div>
+  <div class="field"><label>高速道路</label><div class="mode">
+   <label><input type="radio" name="highway" value="yes" checked> 使用する</label>
+   <label><input type="radio" name="highway" value="no"> 使用しない</label>
+  </div></div>
+  <div class="field"><label for="weather">天候の希望</label><select id="weather"><option value="safe">雨を避ける（晴れ優先）</option><option value="any">天候を問わない</option></select></div>
+  <div class="field"><label for="routeStyle">ルートの走り味</label><select id="routeStyle"><option value="winding">ワインディング優先</option><option value="balanced">バランス重視</option></select></div>
+ </div>
+ <p class="hint">※指定した距離または時間に近い片道ルートを優先します。距離指定は±15%、時間指定は±20%以内を目安に候補を選びます。出発地は自由に変更できます。</p>
+ <button class="start" id="start">▶ START / DESTINATION SCAN</button>
+ <div class="status" id="status" role="status"></div>
+</section>
+
+<section class="panel result" id="result">
+ <h3 class="section-title">02 / DESTINATION FOUND</h3>
+ <div id="resultBody"></div>
+ <div class="actions"><a class="map" id="mapLink" target="_blank" rel="noopener">GOOGLE MAPS でルートを開く ↗</a><button class="again" id="again">別の目的地を探す</button></div>
+ <p class="note">ルート距離・所要時間は道路ルート検索サービスによる概算です。ワインディング優先は取得できた代替ルートの道路形状から選びます。Googleマップ側の交通状況・通行規制・道路状況により変わります。天候は経路上の複数地点の予報を使った目安で、山間部では実際と異なる場合があります。</p>
+</section>
+<footer>NEON ROUTE ENGINE // RIDE SAFE, RIDE FREE</footer>
+</div>
+<script>
+const places = [
+ {n:"九十九里浜・片貝海岸",a:"千葉県山武郡九十九里町片貝",lat:35.535,lon:140.444,t:"海岸線・シーサイド"},
+ {n:"屏風ヶ浦",a:"千葉県銚子市潮見町",lat:35.720,lon:140.855,t:"断崖・絶景"},
+ {n:"犬吠埼",a:"千葉県銚子市犬吠埼",lat:35.707,lon:140.869,t:"岬・灯台"},
+ {n:"大山千枚田",a:"千葉県鴨川市釜",lat:35.127,lon:140.095,t:"棚田・里山"},
+ {n:"濃溝の滝・亀岩の洞窟",a:"千葉県君津市笹",lat:35.190,lon:140.060,t:"渓谷・フォトスポット"},
+ {n:"養老渓谷",a:"千葉県夷隅郡大多喜町",lat:35.250,lon:140.150,t:"渓谷・ワインディング"},
+ {n:"鋸山 日本寺",a:"千葉県安房郡鋸南町鋸山",lat:35.158,lon:139.839,t:"山岳・絶景"},
+ {n:"房総フラワーライン",a:"千葉県館山市伊戸",lat:34.935,lon:139.827,t:"海沿い快走路"},
+ {n:"野島崎",a:"千葉県南房総市白浜町",lat:34.901,lon:139.886,t:"最南端・海景色"},
+ {n:"大房岬",a:"千葉県南房総市富浦町",lat:35.041,lon:139.826,t:"岬・展望"},
+ {n:"鹿野山 九十九谷展望公園",a:"千葉県君津市鹿野山",lat:35.259,lon:140.059,t:"山道・雲海"},
+ {n:"清澄寺",a:"千葉県鴨川市清澄",lat:35.150,lon:140.154,t:"山間・寺社"},
+ {n:"道の駅 保田小学校",a:"千葉県安房郡鋸南町保田",lat:35.136,lon:139.841,t:"道の駅・休憩"},
+ {n:"道の駅 木更津うまくたの里",a:"千葉県木更津市下郡",lat:35.383,lon:140.045,t:"道の駅・グルメ"},
+ {n:"筑波山・つつじヶ丘",a:"茨城県つくば市筑波",lat:36.225,lon:140.106,t:"山岳・峠道"},
+ {n:"霞ヶ浦総合公園",a:"茨城県土浦市大岩田",lat:36.056,lon:140.203,t:"湖畔・景色"},
+ {n:"袋田の滝",a:"茨城県久慈郡大子町袋田",lat:36.765,lon:140.407,t:"滝・山間"},
+ {n:"大洗磯前神社",a:"茨城県東茨城郡大洗町",lat:36.314,lon:140.590,t:"海景色・神社"},
+ {n:"榛名山・榛名湖",a:"群馬県高崎市榛名湖町",lat:36.475,lon:138.860,t:"峠・湖畔"},
+ {n:"赤城山 大沼",a:"群馬県前橋市富士見町赤城山",lat:36.560,lon:139.190,t:"高原・ワインディング"},
+ {n:"いろは坂・中禅寺湖",a:"栃木県日光市中宮祠",lat:36.738,lon:139.497,t:"峠道・湖畔"},
+ {n:"草木湖",a:"群馬県みどり市東町",lat:36.548,lon:139.370,t:"ダム湖・山道"},
+ {n:"三浦海岸",a:"神奈川県三浦市南下浦町",lat:35.160,lon:139.650,t:"海岸線"},
+ {n:"奥多摩湖",a:"東京都西多摩郡奥多摩町",lat:35.790,lon:139.045,t:"湖畔・山岳路"}
+];
+// fix data typo guard by replacing invalid coordinates at parse time
+places[18].lat=36.475; places[18].lon=138.860;
+
+const $=id=>document.getElementById(id);
+const statusBox=$("status"), result=$("result"), resultBody=$("resultBody"), startBtn=$("start");
+const weatherText=code=> code===0?"快晴":code<=2?"晴れ・薄曇り":code===3?"曇り":code<=48?"霧":code<=67?"雨":code<=77?"雪":code<=82?"にわか雨":code<=86?"雪 showers":"雷雨など";
+function setStatus(s){statusBox.style.display="block";statusBox.textContent=s}
+function haversine(a,b){const r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r,x=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+async function geocode(q){
+ // 現在地は「緯度,経度」で保持し、地名検索を介さずそのまま利用する
+ const coordinates=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(coordinates){
+  const lat=Number(coordinates[1]),lon=Number(coordinates[2]);
+  if(lat < -90 || lat > 90 || lon < -180 || lon > 180)throw Error("現在地の座標が正しくありません");
+  return {lat,lon,name:"現在地"};
+ }
+ const u="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=ja&format=json";
+ const d=await fetch(u).then(r=>r.json());if(!d.results?.length)throw Error("出発地が見つかりません。地名を少し詳しく入力してください。");
+ return {lat:d.results[0].latitude,lon:d.results[0].longitude,name:d.results[0].name};
+}
+function bearing(a,b){
+ const rad=Math.PI/180,lat1=a[1]*rad,lat2=b[1]*rad,dlon=(b[0]-a[0])*rad;
+ const y=Math.sin(dlon)*Math.cos(lat2);
+ const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dlon);
+ return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function windingIndex(coords,km){
+ // ルート形状の方向転換量を距離で割った目安。細かなGPS揺れを避けて間引く。
+ if(!coords||coords.length<4||!km)return 0;
+ const stride=Math.max(1,Math.floor(coords.length/100));
+ const pts=coords.filter((_,i)=>i%stride===0);
+ if(pts[pts.length-1]!==coords[coords.length-1])pts.push(coords[coords.length-1]);
+ let turns=0,prev=null;
+ for(let i=1;i<pts.length;i++){
+  const b=bearing(pts[i-1],pts[i]);
+  if(prev!==null){let d=Math.abs(b-prev);if(d>180)d=360-d;if(d>8)turns+=d;}
+  prev=b;
+ }
+ return turns/km; // degree/km
+}
+async function route(from,to,highway,style,targetMode,targetValue){
+ const url=`https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${to.lon},${to.lat}?overview=full&geometries=geojson&alternatives=true&steps=false`;
+ const d=await fetch(url).then(r=>r.json());
+ if(d.code!=="Ok"||!d.routes?.length)throw Error("道路ルートを取得できませんでした");
+ const fastest=d.routes.reduce((a,b)=>a.duration<b.duration?a:b);
+ // まず指定値への近さでルートを絞る。ワインディングは目標値から大きく外れない候補内で選ぶ。
+ const deviation=r=>targetMode==="km"?Math.abs(r.distance/1000-targetValue)/targetValue:Math.abs(r.duration/60-targetValue)/targetValue;
+ const bestMatch=[...d.routes].sort((a,b)=>deviation(a)-deviation(b))[0];
+ const bestError=deviation(bestMatch);
+ const near=d.routes.filter(r=>deviation(r)<=bestError+0.08 && deviation(r)<=0.20);
+ const pool=near.length?near:[bestMatch];
+ let chosen=pool[0],wind=windingIndex(chosen.geometry?.coordinates,chosen.distance/1000);
+ if(style==="winding"&&pool.length>1){
+  const ranked=pool.map(r=>({r,wind:windingIndex(r.geometry?.coordinates,r.distance/1000)})).sort((a,b)=>b.wind-a.wind);
+  chosen=ranked[0].r;wind=ranked[0].wind;
+ }
+ return {km:chosen.distance/1000,min:chosen.duration/60,coords:chosen.geometry?.coordinates||[],wind,routesFound:d.routes.length,routeChoice:chosen===fastest?"最短時間候補":chosen===bestMatch?"指定値に最も近い候補":"ワインディング候補",deviation:deviation(chosen)};
+}
+async function routeForecast(coords,travelMinutes){
+ if(!coords||coords.length<2)throw Error("ルート形状を取得できず、経路上の天候を確認できません");
+ // ルート全体から最大6地点を等間隔に抽出
+ const count=Math.min(6,Math.max(3,Math.ceil(travelMinutes/45)));
+ const samples=[];
+ for(let i=0;i<count;i++){
+  const idx=Math.round((coords.length-1)*i/(count-1));
+  const c=coords[idx];
+  samples.push({lat:c[1],lon:c[0]});
+ }
+ const lats=samples.map(p=>p.lat.toFixed(4)).join(",");
+ const lons=samples.map(p=>p.lon.toFixed(4)).join(",");
+ const url=`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=weather_code,precipitation_probability,temperature_2m,wind_speed_10m&forecast_days=2&timezone=Asia%2FTokyo`;
+ const raw=await fetch(url).then(r=>r.json());
+ const locations=Array.isArray(raw)?raw:[raw];
+ const now=new Date(),hour=now.getHours();
+ const horizon=Math.max(1,Math.min(6,Math.ceil(travelMinutes/60)+1));
+ const rows=locations.map((d,i)=>{
+  const h=d.hourly;if(!h) return null;
+  const end=Math.min(h.time.length-1,hour+horizon);
+  const rainVals=(h.precipitation_probability||[]).slice(hour,end+1).filter(v=>v!==null);
+  const codes=(h.weather_code||[]).slice(hour,end+1).filter(v=>v!==null);
+  const temps=(h.temperature_2m||[]).slice(hour,end+1).filter(v=>v!==null);
+  const winds=(h.wind_speed_10m||[]).slice(hour,end+1).filter(v=>v!==null);
+  return {point:i+1,rain:rainVals.length?Math.max(...rainVals):0,code:codes.length?Math.max(...codes):0,
+    temp:temps.length?Math.round(temps.reduce((a,b)=>a+b,0)/temps.length):null,
+    wind:winds.length?Math.max(...winds):null};
+ }).filter(Boolean);
+ if(!rows.length)throw Error("ルート上の天気予報を取得できませんでした");
+ return {rows,maxRain:Math.max(...rows.map(x=>x.rain)),maxWind:Math.max(...rows.map(x=>x.wind??0)),
+   rainyPoints:rows.filter(x=>x.rain>=50||x.code>=51).length,points:rows.length};
+}
+async function findDestination(){
+ startBtn.disabled=true;result.style.display="none";
+ try{
+  const originText=$("origin").value.trim(), amount=Number($("amount").value),unit=$("unit").value,highway=document.querySelector('input[name="highway"]:checked').value,avoidRain=$("weather").value==="safe";
+  if(!originText)throw Error("出発地を入力してください");if(!amount||amount<=0)throw Error("距離または時間を正しく入力してください");
+  setStatus("出発地を解析中…");const from=await geocode(originText);
+  const targetMode=unit==="km"?"km":"time";
+  const targetValue=unit==="km"?amount:amount*60;
+  // 候補地の直線距離による早すぎる除外を避け、道路ルートを取得してから目標値と比較する。
+  // 直線距離は候補を落としすぎないための粗い足切りだけに使う。時間指定では高速利用も考慮して広めに取る。
+  const maxStraight=unit==="km"?amount*1.15+15:amount*130+15;
+  setStatus("指定値に近い道路ルートを検索中…");
+  const style=$("routeStyle").value;
+  const shuffled=[...places].sort(()=>Math.random()-.5);const evaluated=[];
+  for(let i=0;i<shuffled.length;i++){
+   const p=shuffled[i],straight=haversine(from,p);
+   if(straight>maxStraight+15)continue;
+   try{
+    const r=await route(from,p,highway,style,targetMode,targetValue);
+    // 指定距離は±15%、指定時間は±20%以内を合格とする。
+    const tolerance=unit==="km"?0.15:0.20;
+    if(r.deviation>tolerance)continue;
+    const rw=await routeForecast(r.coords,r.min);
+    if(avoidRain&&rw.maxRain>=60)continue;
+    const scenicBoost=/峠|ワインディング|絶景|渓谷|岬|海岸|高原/.test(p.t)?3:0;
+    const windingBoost=style==="winding"?Math.min(5,r.wind*0.15):0;
+    const weatherBoost=rw.maxRain<20?3:rw.maxRain<40?1:rw.maxRain<60?0:-3;
+    // 指定値への誤差を最優先。景色・天候・ワインディングは同程度の候補間の補助評価。
+    evaluated.push({p,r,rw,score:scenicBoost+windingBoost+weatherBoost});
+   }catch(e){/* skip one failed candidate */}
+   if(i%3===0)setStatus(`道路の曲がり具合・ルート上の天候を照合中… ${i+1}/${shuffled.length}`);
+  }
+  if(!evaluated.length)throw Error(unit==="km"?"指定距離の±15%以内に入る候補がありません。候補地を増やすか、指定距離を少し変更してください。":"指定時間の±20%以内に入る候補がありません。候補地を増やすか、指定時間を少し変更してください。");
+  // まず指定値への誤差が小さい目的地を選ぶ。誤差が1.5ポイント以内なら景色・天候・ワインディングで決める。
+  evaluated.sort((a,b)=>{const delta=a.r.deviation-b.r.deviation;return Math.abs(delta)>0.015?delta:b.score-a.score;});
+  const x=evaluated[0],p=x.p,r=x.r,rw=x.rw;
+  const map=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originText)}&destination=${encodeURIComponent(p.a)}&travelmode=driving&dir_action=navigate${highway==="no"?"&avoid=highways":""}`;
+  $("mapLink").href=map;
+  const rainRisk=rw.maxRain>=60||rw.rainyPoints>0;
+  const weatherSummary=rw.maxRain>=60?"ルート上に降雨リスクの高い区間があります。":rw.maxRain>=30?"一部区間で降水の可能性があります。":"ルート上の降水リスクは比較的低めです。";
+  const tempRows=rw.rows.filter(v=>v.temp!==null);
+  const avgTemp=tempRows.length?Math.round(tempRows.reduce((a,b)=>a+b.temp,0)/tempRows.length):"—";
+  resultBody.innerHTML=`<h2>${p.n}</h2><div style="color:#9bb0cc;font-size:12px">${p.a}</div><span class="tag">${p.t}</span><span class="tag">${highway==="yes"?"高速道路：使用":"高速道路：不使用"}</span><span class="tag">${$("routeStyle").value==="winding"?"ワインディング優先":"バランス重視"}</span><div class="metrics"><div class="metric"><b>${r.km.toFixed(0)} km</b><small>片道ルート距離</small></div><div class="metric"><b>${(r.min/60).toFixed(1)} h</b><small>片道所要時間目安</small></div><div class="metric"><b>${r.wind.toFixed(1)}</b><small>カーブ指標（度/km）</small></div></div><div class="weather"><strong>ROUTE WEATHER / ルート上の天候</strong><br>経路上 ${rw.points} 地点を確認　｜　予報時間：出発時刻から約${Math.round(r.min/60*10)/10}時間<br>最大降水確率：${rw.maxRain}%　｜　平均気温目安：約${avgTemp}℃　｜　最大風速：${Math.round(rw.maxWind)} km/h<br><span style="color:${rainRisk?"#ff9bd5":"#c6ff4d"}">${weatherSummary}</span><br><small style="color:#8fa5c7">※ルート上の複数地点について、出発時刻から到着見込みまでの時間帯を確認した概算です。</small></div><div class="note">指定値との差：約${Math.round(r.deviation*100)}%。ルート候補：${r.routesFound}本取得／採用：${r.routeChoice}。ワインディング指標は道路形状の方向転換量から算出した参考値で、路面状態・道幅・勾配を保証するものではありません。所要時間はOSRMの自動車向け推定値で、二輪車の実走時間・渋滞・休憩時間とは異なります。</div>`;
+  result.style.display="block";statusBox.style.display="none";result.scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){setStatus("⚠ "+e.message)}finally{startBtn.disabled=false}
+}
+function initializeCurrentLocation(){
+ const field=$("origin"),hint=$("locationHint");
+ if(!("geolocation" in navigator)){
+  field.placeholder="例：千葉県八街市";
+  hint.textContent="このブラウザでは現在地を取得できません。出発地を入力してください。";
+  return;
+ }
+ hint.textContent="端末の位置情報を確認しています… 許可を求められたら「許可」を選択してください。";
+ navigator.geolocation.getCurrentPosition(
+  position=>{
+   const lat=position.coords.latitude,lon=position.coords.longitude;
+   field.value=`${lat.toFixed(6)},${lon.toFixed(6)}`;
+   field.dataset.currentLocation="true";
+   hint.textContent="現在地を出発地に設定しました。必要なら地名を入力して変更できます。";
+  },
+  error=>{
+   field.placeholder="例：千葉県八街市";
+   const messages={
+    1:"位置情報が許可されませんでした。ブラウザ／端末の設定で位置情報を許可するか、出発地を入力してください。",
+    2:"現在地を特定できませんでした。電波状況を確認するか、出発地を入力してください。",
+    3:"現在地の取得がタイムアウトしました。出発地を入力するか、ページを再読み込みしてください。"
+   };
+   hint.textContent=messages[error.code]||"現在地を取得できませんでした。出発地を入力してください。";
+  },
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000}
+ );
+}
+initializeCurrentLocation();
+$("start").addEventListener("click",findDestination);$("again").addEventListener("click",findDestination);
+</script>
+</body>
+</html>
